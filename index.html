@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETFLY | Real World Asset Marketplace</title>
+    <meta name="description" content="NETFLY is a next-generation RWA Marketplace connecting global investors with tokenized real-world assets.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Digital Liquidity Particle Field -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="brand-logo" id="header-brand-logo">
+                <div class="logo-icon-small">
+                    <img src="assets/netfly_logo.png" alt="NETFLY Logo" class="brand-logo-img">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">NETFLY</span>
+                    <span class="brand-tagline">REAL WORLD ASSET MARKETPLACE</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#explore" class="nav-link">Explore</a>
+                <a href="#docs" class="nav-link">Docs</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+            <button class="connect-wallet-btn" id="connect-wallet">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Connect Wallet</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-grid">
+                <!-- Hero Left: Content -->
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        REAL WORLD VALUE.<br>
+                        <span class="gradient-text">DIGITAL LIQUIDITY.</span><br>
+                        GLOBAL ACCESS.
+                    </h1>
+                    <p class="hero-description">
+                        NETFLY is a next-generation RWA Marketplace built on Robinhood Chain, connecting global investors with tokenized real-world assets through secure, transparent, and intelligent blockchain infrastructure.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#marketplace" class="btn btn-primary pill-btn">
+                            <span>Explore Marketplace</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#about" class="btn btn-text-arrow">
+                            <span>Learn More</span>
+                            <i class="fa-regular fa-circle-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Interactive Parallax Scene -->
+                <div class="hero-visual">
+                    <div class="hero-scene-container" id="interactive-scene">
+                        <!-- Grand cathedral window arch background -->
+                        <div class="scene-arch-bg">
+                            <div class="arch-spokes"></div>
+                        </div>
+
+                        <!-- Grid visual detail overlay -->
+                        <svg viewBox="0 0 100 100" class="scene-grid-svg">
+                            <circle cx="50" cy="50" r="45" stroke="rgba(212, 175, 55, 0.08)" stroke-width="0.3" fill="none" stroke-dasharray="1,1"/>
+                            <circle cx="50" cy="50" r="35" stroke="rgba(212, 175, 55, 0.1)" stroke-width="0.3" fill="none"/>
+                            <line x1="5" y1="50" x2="95" y2="50" stroke="rgba(212, 175, 55, 0.08)" stroke-width="0.3"/>
+                            <line x1="50" y1="5" x2="50" y2="95" stroke="rgba(212, 175, 55, 0.08)" stroke-width="0.3"/>
+                        </svg>
+
+                        <!-- Glowing N Logo floating inside the arch -->
+                        <div class="scene-logo-glow" id="parallax-logo">
+                            <svg viewBox="0 0 100 100" class="hero-logo-svg anim-pulse" id="hero-svg">
+                                <defs>
+                                    <linearGradient id="logo-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffe293" />
+                                        <stop offset="50%" stop-color="#d4af37" />
+                                        <stop offset="100%" stop-color="#85581A" />
+                                    </linearGradient>
+                                    <filter id="svg-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+                                <g class="logo-paths-group" id="logo-group">
+                                    <path class="logo-path" id="logo-path-left" d="M 24,72 L 24,22 Q 24,10 36,22 L 64,50 L 64,62 L 38.5,36.5 Q 32.5,30.5 32.5,36.5 L 32.5,68.5 L 29,72 L 24,72 Z" fill="url(#logo-gold-grad)" filter="url(#svg-glow)" />
+                                    <use href="#logo-path-left" transform="rotate(180 50 50)" fill="url(#logo-gold-grad)" filter="url(#svg-glow)" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Classical Angels Sculpture -->
+                        <div class="scene-sculpture" id="parallax-sculpture">
+                            <img src="assets/hero_sculpture.png" alt="Netfly RWA Art" class="hero-sculpture-img-main">
+                        </div>
+
+                        <!-- Floating Portal 1: Real Estate -->
+                        <div class="scene-portal portal-real-estate" id="portal-re" data-depth="0.15">
+                            <div class="portal-circle">
+                                <img src="assets/real_estate.png" alt="Real Estate">
+                            </div>
+                            <span class="portal-label">Real Estate</span>
+                        </div>
+
+                        <!-- Floating Portal 2: Commodities -->
+                        <div class="scene-portal portal-commodities" id="portal-co" data-depth="0.25">
+                            <div class="portal-circle">
+                                <img src="assets/commodities.png" alt="Commodities">
+                            </div>
+                            <span class="portal-label">Commodities</span>
+                        </div>
+
+                        <!-- Floating Portal 3: Art & Collectibles -->
+                        <div class="scene-portal portal-art" id="portal-art" data-depth="0.2">
+                            <div class="portal-circle">
+                                <img src="assets/hero_sculpture.png" alt="Art">
+                            </div>
+                            <span class="portal-label">Art & Collectibles</span>
+                        </div>
+
+                        <!-- HUD Details -->
+                        <div class="scene-hud top-left">RWA_EST_019</div>
+                        <div class="scene-hud bottom-left">MARKETPLACE_LIVE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gold Divider slash to match the mockup's visual separation -->
+            <div class="hero-diagonal-divider"></div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-header">
+                        <i class="fa-regular fa-circle-check"></i>
+                        <span class="stat-value" data-target="2.6">$2.6B+</span>
+                    </div>
+                    <span class="stat-label">Total Asset Value</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-header">
+                        <i class="fa-solid fa-list-ul"></i>
+                        <span class="stat-value" data-target="120">120+</span>
+                    </div>
+                    <span class="stat-label">Asset Categories</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-header">
+                        <i class="fa-solid fa-users"></i>
+                        <span class="stat-value" data-target="18500">18,500+</span>
+                    </div>
+                    <span class="stat-label">Active Investors</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-header">
+                        <i class="fa-solid fa-clock"></i>
+                        <span class="stat-value">24/7</span>
+                    </div>
+                    <span class="stat-label">Global Market</span>
+                </div>
+                <div class="stats-badge-card">
+                    <div class="badge-text-group">
+                        <span class="badge-title">Built on Robinhood Chain</span>
+                        <span class="badge-desc">Secure • Transparent • Decentralized</span>
+                    </div>
+                    <i class="fa-solid fa-feather-pointed badge-vector-icon"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Middle Section: Tokenize & Trade Section -->
+        <section class="features-section">
+            <div class="features-grid">
+                <!-- Column 1: Tokenize card -->
+                <div class="feature-card tokenize-card">
+                    <div class="feature-card-content">
+                        <!-- Pedestal Statue Bust on Left -->
+                        <div class="feature-visual-left">
+                            <img src="assets/sculpture_bust.png" alt="Sculpture Bust" class="bust-img">
+                        </div>
+                        <!-- Texts on Right -->
+                        <div class="feature-details-right">
+                            <span class="feature-tag">TOKENIZE</span>
+                            <h3 class="feature-card-title">REAL-WORLD ASSETS</h3>
+                            <p class="feature-card-desc">
+                                Transform physical assets into programmable digital tokens with full ownership, transparency, and compliance.
+                            </p>
+                            <div class="feature-bullet-icons">
+                                <div class="bullet-icon-item">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                    <span>Smart<br>Contracts</span>
+                                </div>
+                                <div class="bullet-icon-item">
+                                    <i class="fa-solid fa-circle-nodes"></i>
+                                    <span>On-Chain<br>Verification</span>
+                                </div>
+                                <div class="bullet-icon-item">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <span>Decentralized<br>Identity</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Trade card -->
+                <div class="feature-card trade-card">
+                    <div class="feature-card-content">
+                        <!-- Texts on Left -->
+                        <div class="feature-details-left">
+                            <span class="feature-tag">EXCHANGE</span>
+                            <h3 class="feature-card-title">TRADE. INVEST. GROW.</h3>
+                            <p class="feature-card-desc">
+                                Trade tokenized real-world assets instantly across decentralized markets with global liquidity and security.
+                            </p>
+                            <div class="feature-bullets-list">
+                                <div class="bullet-list-item">
+                                    <i class="fa-regular fa-circle-check"></i>
+                                    <span>Instant Settlement</span>
+                                </div>
+                                <div class="bullet-list-item">
+                                    <i class="fa-regular fa-circle-check"></i>
+                                    <span>Global Liquidity</span>
+                                </div>
+                                <div class="bullet-list-item">
+                                    <i class="fa-regular fa-circle-check"></i>
+                                    <span>Institutional Grade Security</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Modern Villa on Right -->
+                        <div class="feature-visual-right">
+                            <img src="assets/luxury_villa.png" alt="Luxury Villa" class="villa-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Customization Panel -->
+        <section class="control-panel-section">
+            <div class="section-header-centered">
+                <span class="section-tag">LOGO CONFIGURATION</span>
+                <h2 class="section-title">CRAFT YOUR INTERACTION</h2>
+                <p class="section-subtitle">Tweak values in real-time to customize the behavior, aesthetics, and audio feedback of the logo.</p>
+            </div>
+            
+            <div class="controls-card-wrapper">
+                <div class="controls-glass-card">
+                    <div class="control-group-grid">
+                        <!-- Theme selector -->
+                        <div class="control-field">
+                            <label class="control-label">
+                                <span>Logo Theme Color</span>
+                                <span class="control-value-display" id="theme-value">Liquid Gold</span>
+                            </label>
+                            <div class="theme-buttons-container">
+                                <button class="theme-btn active" data-theme="gold" style="--btn-color: #d4af37">
+                                    <span class="theme-btn-color"></span>
+                                    <span>Gold</span>
+                                </button>
+                                <button class="theme-btn" data-theme="cyberpunk" style="--btn-color: #ff007f">
+                                    <span class="theme-btn-color"></span>
+                                    <span>Cyberpunk</span>
+                                </button>
+                                <button class="theme-btn" data-theme="emerald" style="--btn-color: #10b981">
+                                    <span class="theme-btn-color"></span>
+                                    <span>Emerald</span>
+                                </button>
+                                <button class="theme-btn" data-theme="sapphire" style="--btn-color: #3b82f6">
+                                    <span class="theme-btn-color"></span>
+                                    <span>Sapphire</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Glow intensity slider -->
+                        <div class="control-field">
+                            <label class="control-label" for="glow-slider">
+                                <span>Glow Intensity</span>
+                                <span class="control-value-display" id="glow-val">Medium</span>
+                            </label>
+                            <input type="range" id="glow-slider" class="range-slider" min="1" max="10" value="5">
+                        </div>
+
+                        <!-- Particle speed / density slider -->
+                        <div class="control-field">
+                            <label class="control-label" for="particle-slider">
+                                <span>Digital Liquidity (Particles)</span>
+                                <span class="control-value-display" id="particle-val">Active</span>
+                            </label>
+                            <input type="range" id="particle-slider" class="range-slider" min="0" max="100" value="40">
+                        </div>
+
+                        <!-- Tilt Sensitivity slider -->
+                        <div class="control-field">
+                            <label class="control-label" for="tilt-slider">
+                                <span>3D Parallax Sensitivity</span>
+                                <span class="control-value-display" id="tilt-val">Standard</span>
+                            </label>
+                            <input type="range" id="tilt-slider" class="range-slider" min="0" max="20" value="10">
+                        </div>
+
+                        <!-- Audio Toggle -->
+                        <div class="control-field toggle-field">
+                            <label class="control-label">
+                                <span>Audio Feedback (Haptic Synth)</span>
+                                <span class="control-value-display" id="audio-val">Muted</span>
+                            </label>
+                            <label class="switch-container">
+                                <input type="checkbox" id="audio-toggle">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <!-- Animation Mode -->
+                        <div class="control-field">
+                            <label class="control-label">
+                                <span>Logo Animation Style</span>
+                                <span class="control-value-display" id="animation-val">Ambient Pulse</span>
+                            </label>
+                            <div class="anim-select-container">
+                                <select id="animation-select" class="custom-select">
+                                    <option value="pulse" selected>Ambient Pulse</option>
+                                    <option value="spin">Continuous Rotate</option>
+                                    <option value="draw">Draw Stroke</option>
+                                    <option value="static">Static Precision</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace RWA Section -->
+        <section class="marketplace-section" id="marketplace">
+            <div class="marketplace-header">
+                <div>
+                    <span class="section-tag">EXPLORE MARKETS</span>
+                    <h2 class="section-title">INVEST IN WHAT MATTERS</h2>
+                    <p class="section-subtitle">Access a diverse range of tokenized real-world assets across multiple industries.</p>
+                </div>
+                <a href="#" class="view-assets-outline-btn">
+                    <span>View All Assets</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="market-cards-grid">
+                <!-- Card 1: Real Estate -->
+                <div class="market-card" style="--card-glow-color: rgba(212, 175, 55, 0.15)">
+                    <div class="market-card-image-placeholder">
+                        <img src="assets/real_estate.png" alt="Real Estate" class="market-card-img">
+                        <div class="market-card-badge">HOT</div>
+                    </div>
+                    <div class="market-card-body">
+                        <h3>REAL ESTATE</h3>
+                        <div class="market-card-stats">
+                            <div class="market-card-stat">
+                                <span class="m-label">Total Value</span>
+                                <span class="m-val">$1.2B+</span>
+                            </div>
+                            <div class="market-card-stat">
+                                <span class="m-label">APY</span>
+                                <span class="m-val highlight">12.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Commodities -->
+                <div class="market-card" style="--card-glow-color: rgba(212, 175, 55, 0.15)">
+                    <div class="market-card-image-placeholder">
+                        <img src="assets/commodities.png" alt="Commodities" class="market-card-img">
+                        <div class="market-card-badge">STABLE</div>
+                    </div>
+                    <div class="market-card-body">
+                        <h3>COMMODITIES</h3>
+                        <div class="market-card-stats">
+                            <div class="market-card-stat">
+                                <span class="m-label">Total Value</span>
+                                <span class="m-val">$620M+</span>
+                            </div>
+                            <div class="market-card-stat">
+                                <span class="m-label">APY</span>
+                                <span class="m-val highlight">8.9%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Infrastructure -->
+                <div class="market-card" style="--card-glow-color: rgba(212, 175, 55, 0.15)">
+                    <div class="market-card-image-placeholder">
+                        <img src="assets/infrastructure.png" alt="Infrastructure" class="market-card-img">
+                    </div>
+                    <div class="market-card-body">
+                        <h3>INFRASTRUCTURE</h3>
+                        <div class="market-card-stats">
+                            <div class="market-card-stat">
+                                <span class="m-label">Total Value</span>
+                                <span class="m-val">$450M+</span>
+                            </div>
+                            <div class="market-card-stat">
+                                <span class="m-label">APY</span>
+                                <span class="m-val highlight">10.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Renewable Energy -->
+                <div class="market-card" style="--card-glow-color: rgba(212, 175, 55, 0.15)">
+                    <div class="market-card-image-placeholder">
+                        <img src="assets/energy.png" alt="Renewable Energy" class="market-card-img">
+                        <div class="market-card-badge">ECO</div>
+                    </div>
+                    <div class="market-card-body">
+                        <h3>RENEWABLE ENERGY</h3>
+                        <div class="market-card-stats">
+                            <div class="market-card-stat">
+                                <span class="m-label">Total Value</span>
+                                <span class="m-val">$320M+</span>
+                            </div>
+                            <div class="market-card-stat">
+                                <span class="m-label">APY</span>
+                                <span class="m-val highlight">14.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Luxury Collectibles -->
+                <div class="market-card" style="--card-glow-color: rgba(212, 175, 55, 0.15)">
+                    <div class="market-card-image-placeholder">
+                        <img src="assets/watch.png" alt="Luxury Collectibles" class="market-card-img">
+                    </div>
+                    <div class="market-card-body">
+                        <h3>LUXURY COLLECTIBLES</h3>
+                        <div class="market-card-stats">
+                            <div class="market-card-stat">
+                                <span class="m-label">Total Value</span>
+                                <span class="m-val">$210M+</span>
+                            </div>
+                            <div class="market-card-stat">
+                                <span class="m-label">APY</span>
+                                <span class="m-val highlight">16.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel indicator dots to match mockup -->
+            <div class="carousel-dots-container">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <!-- Why Netfly & Globe Section -->
+        <section class="why-netfly-section" id="about">
+            <div class="why-grid">
+                <!-- Left: Why points -->
+                <div class="why-info">
+                    <span class="section-tag">BENEFITS</span>
+                    <h2 class="section-title">WHY NETFLY?</h2>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-globe benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Real World Integration</h4>
+                                <p>Bridging traditional high-value assets with decentralized global finance rails.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-brain benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>AI-Powered Analytics</h4>
+                                <p>Make smarter investments using our AI predictive yield algorithms.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-lock benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Institutional Secure</h4>
+                                <p>Built with enterprise-grade multi-signature vaults and compliance filters.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-universal-access benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Global Accessibility</h4>
+                                <p>Invest from anywhere in fractions of high-value assets with borderless access.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-file-contract benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Transparent Ownership</h4>
+                                <p>All token contracts link to verifiable land registry or physical asset custody.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-infinity benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Borderless Liquidity</h4>
+                                <p>Instant trading and capital efficiency for assets that were once fully illiquid.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Globe Card -->
+                <div class="globe-visual-card">
+                    <div class="globe-card-content">
+                        <h2 class="globe-title">REAL ASSETS.<br>REAL IMPACT.<br>REAL FUTURE.</h2>
+                        <p class="globe-desc">NETFLY is where real-world value meets borderless digital liquidity.</p>
+                        
+                        <!-- Interactive Canvas for 3D Globe -->
+                        <div class="globe-canvas-container">
+                            <canvas id="globe-canvas"></canvas>
+                        </div>
+                        
+                        <button class="btn btn-primary pill-btn align-center">
+                            <span>Start Investing</span>
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="brand-logo">
+                    <div class="logo-icon-small">
+                        <img src="assets/netfly_logo.png" alt="NETFLY Logo" class="brand-logo-img">
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">NETFLY</span>
+                        <span class="brand-tagline">REAL WORLD ASSET MARKETPLACE</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="footer-mid">
+                <i class="fa-solid fa-feather-pointed footer-mid-icon"></i>
+                <span>Built on Robinhood Chain</span>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                <a href="#" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Script -->
+    <script src="script.js"></script>
+</body>
+</html>
